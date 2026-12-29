@@ -4,19 +4,49 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="author" content="TaiOne">
-  <meta name="theme-color" content="#f5f3ec">
-  <meta name="description" content="secret-match — a simple offline counter for phones, tablets and desktops.">
+  <meta name="theme-color" content="#f4f1eb">
+  <meta name="apple-mobile-web-app-title" content="Secret Match">
+  <meta name="description" content="Secret Match — offline Secret Santa derangement, 1-on-1 pairing, and A↔B matching with pass-the-device privacy shield and keep-apart rules.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="secret-match">
-  <meta property="og:description" content="secret-match — a simple offline counter for phones, tablets and desktops.">
-  <title>secret-match</title>
+  <meta property="og:title" content="Secret Match">
+  <meta property="og:description" content="Offline Secret Santa derangement, 1-on-1 pairing, and A↔B matching with pass-the-device privacy shield and keep-apart rules.">
+  <title>Secret Match</title>
+  <script>
+    (() => {
+      const supported = ['en','zh-TW','zh-CN','ja','ko','es','pt','fr','de','it','ru','tr','ar','hi','bn','id','vi','th'];
+      function match(tag) {
+        if (!tag) return '';
+        const parts = String(tag).toLowerCase().replace(/_/g, '-').split('-');
+        const base = parts[0];
+        if (base === 'zh') {
+          if (parts.includes('hant')) return 'zh-TW';
+          if (parts.includes('hans')) return 'zh-CN';
+          return parts.some(p => p === 'tw' || p === 'hk' || p === 'mo') ? 'zh-TW' : 'zh-CN';
+        }
+        return supported.includes(base) ? base : '';
+      }
+      let code = '';
+      try { code = match(new URLSearchParams(location.search).get('lang')); } catch {}
+      if (!code) { try { code = match(localStorage.getItem('secret-match.language')); } catch {} }
+      if (!code) {
+        try {
+          const primary = (navigator.languages && navigator.languages[0]) || navigator.language || '';
+          code = match(primary);
+        } catch {}
+      }
+      code = code || 'en';
+      document.documentElement.lang = code;
+      document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+    })();
+  </script>
   <!-- web:head -->
-  <link rel="manifest" href="./manifest.webmanifest">
+  <link id="manifestLink" rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/app-192.png">
   <link rel="apple-touch-icon" href="./icons/app-180.png">
   <link rel="stylesheet" href="./style.css">
   <script defer src="./version.js"></script>
   <script defer src="./locales.js"></script>
+  <script defer src="./match-core.js"></script>
   <script defer src="./app.js"></script>
   <script defer src="./site.js"></script>
   <script defer src="./download.js"></script>
@@ -24,21 +54,166 @@
   <!-- /web:head -->
 </head>
 <body>
-  <main>
-    <header>
-      <strong dir="ltr">secret-match</strong>
-      <small id="version" dir="ltr"></small>
-      <button id="help" aria-label="Help" aria-haspopup="dialog">?</button>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand-wrap">
+        <strong id="appTitle" data-text="appName">Secret Match</strong>
+        <span class="byline" dir="ltr"><small id="version"></small> · by TaiOne</span>
+      </div>
+      <div class="top-actions">
+        <button id="share" type="button" class="icon-text-btn" data-role="share" aria-label="Share">
+          <svg viewBox="0 0 20 20" width="17" height="17" aria-hidden="true" focusable="false">
+            <path d="M13 4.5a2.2 2.2 0 1 0 0 .01M5.5 10a2.2 2.2 0 1 0 0 .01M13 15.5a2.2 2.2 0 1 0 0 .01M7.4 8.9l3.8-2.2M7.4 11.1l3.8 2.2" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/>
+          </svg>
+          <span data-text="share">Share</span>
+        </button>
+        <button id="help" type="button" class="help-btn" aria-label="Help" aria-haspopup="dialog">?</button>
+      </div>
     </header>
-    <output id="value" dir="ltr">0</output>
-    <section dir="ltr">
-      <button id="subtract" aria-label="−1">−</button>
-      <button id="add" aria-label="+1">+</button>
-    </section>
-    <button id="reset" data-text="clear">Clear</button>
+
+    <noscript>
+      <p class="noscript-banner">JavaScript is required to run secret matching locally in your browser.</p>
+    </noscript>
+
+    <div class="workspace">
+      <section class="panel result-panel" aria-labelledby="matchSummary">
+        <div id="matchModeGroup" class="three-seg" role="radiogroup" aria-label="Matching mode">
+          <button id="modeSecretBtn" type="button" role="radio" aria-checked="true" class="seg-btn" data-mode="secret" data-text="modeSecret">Gift exchange</button>
+          <button id="modePairsBtn" type="button" role="radio" aria-checked="false" class="seg-btn" data-mode="pairs" data-text="modePairs">1-on-1 pairs</button>
+          <button id="modeBipartiteBtn" type="button" role="radio" aria-checked="false" class="seg-btn" data-mode="bipartite" data-text="modeBipartite">List A ↔ B</button>
+        </div>
+
+        <div class="result-bar">
+          <div class="summary-wrap">
+            <span id="matchSummary" class="summary-meta">—</span>
+            <button id="undoRematchBtn" type="button" class="ghost-btn compact-ghost" data-text="undo" hidden>Undo</button>
+          </div>
+          <span id="privacyShieldBadge" class="shield-badge" data-text="shieldActiveBadge">Pass-device privacy ON</span>
+        </div>
+
+        <p id="conflictNotice" class="conflict-notice" role="status" hidden></p>
+
+        <div id="revealDialog" class="reveal-stage" role="region" aria-labelledby="revealTitle" hidden>
+          <div class="reveal-box">
+            <h2 id="revealTitle" class="reveal-title">—</h2>
+            <p id="revealPrompt" class="reveal-prompt"></p>
+
+            <div id="revealGateStep" class="reveal-step">
+              <button id="confirmRevealBtn" type="button" class="primary-btn full-w" data-text="confirmIdentityBtn">Reveal my match</button>
+              <button id="cancelRevealBtn" type="button" class="ghost-btn full-w" data-text="cancelBtn">Cancel</button>
+            </div>
+
+            <div id="revealTargetStep" class="reveal-step" hidden>
+              <div class="target-card">
+                <span class="target-caption" data-text="yourTargetCaption">You are matched with</span>
+                <strong id="revealedTargetName" class="target-name">—</strong>
+              </div>
+              <button id="doneRevealBtn" type="button" class="primary-btn full-w" data-text="hideAndPassBtn">Got it — hide &amp; pass device</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="matchBoard" class="match-board" aria-live="polite"></div>
+
+        <div id="manualCopyBox" class="manual-copy-box" hidden>
+          <label for="manualCopyArea" data-text="manualCopyHint">Select and copy manually:</label>
+          <textarea id="manualCopyArea" rows="3" readonly></textarea>
+        </div>
+
+        <p id="validationMsg" class="validation-msg" role="alert" hidden></p>
+
+        <div id="primaryActionsRow" class="primary-actions">
+          <button id="rematchBtn" type="button" class="primary-btn">
+            <span id="rematchBtnText" data-text="rematchNow">Redraw matches</span>
+            <kbd class="key-hint" dir="ltr">Space</kbd>
+          </button>
+        </div>
+
+        <div id="publicExportRow" class="utility-actions" hidden>
+          <button id="copyMatchesBtn" type="button" class="secondary-btn">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <rect x="7" y="7" width="9.5" height="10" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/>
+              <path d="M4.5 13H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h7a2 2 0 0 1 2 2v.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/>
+            </svg>
+            <span data-text="copyMatches">Copy pairs</span>
+          </button>
+          <button id="exportCsvBtn" type="button" class="secondary-btn">
+            <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false">
+              <path d="M10 3.5v8.5m0 0l-3.2-3.2M10 12l3.2-3.2M4 15.5h12" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span data-text="exportCsv">CSV</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel control-panel" id="settingsPanel" aria-label="Matching settings">
+        <div id="secretOptionsRow" class="toggle-row option-strip">
+          <label for="secretShieldToggle" data-text="secretShieldLabel">Pass-device secret envelopes (hide master list)</label>
+          <input id="secretShieldToggle" type="checkbox" class="switch-input" checked>
+        </div>
+
+        <div id="pairsOptionsRow" class="toggle-row option-strip" hidden>
+          <label for="oddTrioToggle" data-text="oddTrioLabel">Group odd remainder into a trio (3 people)</label>
+          <input id="oddTrioToggle" type="checkbox" class="switch-input" checked>
+        </div>
+
+        <div id="singleRosterPane" class="roster-pane">
+          <div class="input-head">
+            <label for="rosterInput" data-text="rosterLabel">Participants (unique names, one per line)</label>
+            <span id="rosterCountBadge" class="count-meta" dir="ltr">6</span>
+          </div>
+
+          <div class="field">
+            <textarea id="rosterInput" rows="6" spellcheck="false"></textarea>
+          </div>
+
+          <div class="editor-actions">
+            <button id="loadSampleBtn" type="button" class="ghost-btn" data-text="loadSample">Sample</button>
+            <button id="clearRosterBtn" type="button" class="ghost-btn" data-text="clearList">Clear</button>
+            <button id="undoRosterBtn" type="button" class="ghost-btn" data-text="undo" hidden>Undo</button>
+          </div>
+
+          <details id="exclusionDetails" class="sub-details">
+            <summary class="details-summary" data-text="exclusionTitle">Keep-apart rules (optional)</summary>
+            <div class="advanced-body">
+              <div class="field">
+                <label for="exclusionInput" data-text="exclusionHint">Pairs who must not draw each other (comma-separated per line)</label>
+                <textarea id="exclusionInput" rows="3" spellcheck="false"></textarea>
+              </div>
+            </div>
+          </details>
+        </div>
+
+        <div id="bipartitePane" class="bipartite-pane" hidden>
+          <div class="dual-grid">
+            <div class="field">
+              <div class="input-head">
+                <label for="listAInput" data-text="listALabel">List A</label>
+                <span id="listACountBadge" class="count-meta" dir="ltr">4</span>
+              </div>
+              <textarea id="listAInput" rows="5" spellcheck="false"></textarea>
+            </div>
+            <div class="field">
+              <div class="input-head">
+                <label for="listBInput" data-text="listBLabel">List B</label>
+                <span id="listBCountBadge" class="count-meta" dir="ltr">4</span>
+              </div>
+              <textarea id="listBInput" rows="5" spellcheck="false"></textarea>
+            </div>
+          </div>
+
+          <div class="editor-actions">
+            <button id="loadDualSampleBtn" type="button" class="ghost-btn" data-text="loadSample">Sample</button>
+            <button id="clearDualBtn" type="button" class="ghost-btn" data-text="clearList">Clear</button>
+            <button id="undoDualBtn" type="button" class="ghost-btn" data-text="undo" hidden>Undo</button>
+          </div>
+        </div>
+      </section>
+    </div>
   </main>
-  <dialog aria-labelledby="guide">
-    <form method="dialog">
+
+  <dialog id="helpDialog" aria-labelledby="guide">
+    <form method="dialog" class="dialog-head">
       <h2 id="guide" data-text="help">Help</h2>
       <button id="close" aria-label="Close">×</button>
     </form>
@@ -46,7 +221,7 @@
       <label for="language" data-text="language">Language</label>
       <select id="language" aria-label="Language"></select>
     </div>
-    <button id="share" type="button" data-text="share">Share</button>
+    <p class="guide-intro" data-text="guideIntro">Generates unbiased Secret Santa derangements (never drawing yourself), 1-on-1 pairs, and List A↔B matches locally via Web Crypto with a pass-the-device privacy shield.</p>
     <!-- web:install -->
     <button id="update" type="button" data-text="checkUpdate" hidden>Check for updates and install</button>
     <p data-text="browserUpdates"></p>
