@@ -97,7 +97,8 @@ const messages = {
     "sampleSingle": "Alex\nMaya\nLiam\nSofia\nNoah\nEmma",
     "sampleListA": "Alex\nMaya\nLiam\nSofia",
     "sampleListB": "Topic 1: Architecture\nTopic 2: Security\nTopic 3: UX Polish\nTopic 4: Offline Sync",
-    "unknownRuleNamesNote": "Unmatched name(s) in keep-apart rules: {names}"
+    "unknownRuleNamesNote": "Unmatched name(s) in keep-apart rules: {names}",
+    "shareApp": "Share this app"
   },
   "zh-TW": {
     "name": "繁體中文",
@@ -195,7 +196,8 @@ const messages = {
     "sampleSingle": "陳怡君\n林哲瑋\n張雅婷\n王柏翰\n李佳穎\n黃冠宇",
     "sampleListA": "陳怡君\n林哲瑋\n張雅婷\n王柏翰",
     "sampleListB": "主題一：系統架構\n主題二：資安防護\n主題三：介面體驗\n主題四：離線同步",
-    "unknownRuleNamesNote": "避開條件中未找到名單成員：{names}"
+    "unknownRuleNamesNote": "避開條件中未找到名單成員：{names}",
+    "shareApp": "分享這個 App"
   },
   "zh-CN": {
     "name": "简体中文",
@@ -293,7 +295,8 @@ const messages = {
     "sampleSingle": "陈明\n林雪\n张浩\n王芳\n李强\n赵敏",
     "sampleListA": "陈明\n林雪\n张浩\n王芳",
     "sampleListB": "课题一：系统架构\n课题二：安全防护\n课题三：交互体验\n课题四：离线同步",
-    "unknownRuleNamesNote": "避开条件中未找到名单成员：{names}"
+    "unknownRuleNamesNote": "避开条件中未找到名单成员：{names}",
+    "shareApp": "分享这个 App"
   },
   "ja": {
     "name": "日本語",
@@ -391,7 +394,8 @@ const messages = {
     "sampleSingle": "佐藤 健太\n鈴木 美咲\n高橋 翔\n田中 陽菜\n伊藤 大輔\n渡辺 結衣",
     "sampleListA": "佐藤\n鈴木\n高橋\n田中",
     "sampleListB": "テーマ1：設計\nテーマ2：セキュリティ\nテーマ3：UI改善\nテーマ4：オフライン対応",
-    "unknownRuleNamesNote": "除外ルール内の名前が名簿に見つかりません：{names}"
+    "unknownRuleNamesNote": "除外ルール内の名前が名簿に見つかりません：{names}",
+    "shareApp": "このアプリを共有"
   },
   "ko": {
     "name": "한국어",
@@ -489,7 +493,8 @@ const messages = {
     "sampleSingle": "김민준\n이서연\n박도윤\n최지우\n정하준\n강서윤",
     "sampleListA": "김민준\n이서연\n박도윤\n최지우",
     "sampleListB": "주제 1: 아키텍처\n주제 2: 보안 점검\n주제 3: UI 개선\n주제 4: 오프라인 동기화",
-    "unknownRuleNamesNote": "제외 조건의 이름이 명단에 없습니다: {names}"
+    "unknownRuleNamesNote": "제외 조건의 이름이 명단에 없습니다: {names}",
+    "shareApp": "이 앱 공유하기"
   },
   "es": {
     "name": "Español",
@@ -587,7 +592,8 @@ const messages = {
     "sampleSingle": "Lucía\nMateo\nSofía\nMartín\nValeria\nHugo",
     "sampleListA": "Lucía\nMateo\nSofía\nMartín",
     "sampleListB": "Tema 1: Arquitectura\nTema 2: Seguridad\nTema 3: Diseño UX\nTema 4: Modo offline",
-    "unknownRuleNamesNote": "Nombre(s) en reglas de exclusión no hallado(s): {names}"
+    "unknownRuleNamesNote": "Nombre(s) en reglas de exclusión no hallado(s): {names}",
+    "shareApp": "Compartir esta app"
   },
   "pt": {
     "name": "Português",
@@ -685,7 +691,8 @@ const messages = {
     "sampleSingle": "Lucas\nMariana\nGabriel\nBeatriz\nRafael\nJúlia",
     "sampleListA": "Lucas\nMariana\nGabriel\nBeatriz",
     "sampleListB": "Tema 1: Arquitetura\nTema 2: Segurança\nTema 3: Interface\nTema 4: Modo offline",
-    "unknownRuleNamesNote": "Nome(s) nas regras de exclusão não encontrado(s): {names}"
+    "unknownRuleNamesNote": "Nome(s) nas regras de exclusão não encontrado(s): {names}",
+    "shareApp": "Compartilhar este app"
   },
   "fr": {
     "name": "Français",
@@ -783,7 +790,8 @@ const messages = {
     "sampleSingle": "Camille\nLéo\nManon\nHugo\nChloé\nGabriel",
     "sampleListA": "Camille\nLéo\nManon\nHugo",
     "sampleListB": "Sujet 1 : Architecture\nSujet 2 : Sécurité\nSujet 3 : Interface\nSujet 4 : Hors ligne",
-    "unknownRuleNamesNote": "Nom(s) introuvable(s) dans les règles d’exclusion : {names}"
+    "unknownRuleNamesNote": "Nom(s) introuvable(s) dans les règles d’exclusion : {names}",
+    "shareApp": "Partager cette app"
   },
   "de": {
     "name": "Deutsch",
@@ -881,7 +889,8 @@ const messages = {
     "sampleSingle": "Lukas\nHannah\nLeon\nMia\nPaul\nEmilia",
     "sampleListA": "Lukas\nHannah\nLeon\nMia",
     "sampleListB": "Thema 1: Architektur\nThema 2: Sicherheit\nThema 3: Bedienung\nThema 4: Offline-Modus",
-    "unknownRuleNamesNote": "Name(n) in Ausschlussregeln nicht in der Liste: {names}"
+    "unknownRuleNamesNote": "Name(n) in Ausschlussregeln nicht in der Liste: {names}",
+    "shareApp": "Diese App teilen"
   },
   "it": {
     "name": "Italiano",
@@ -979,7 +988,8 @@ const messages = {
     "sampleSingle": "Marco\nGiulia\nLorenzo\nSofia\nMatteo\nAlice",
     "sampleListA": "Marco\nGiulia\nLorenzo\nSofia",
     "sampleListB": "Tema 1: Architettura\nTema 2: Sicurezza\nTema 3: Interfaccia\nTema 4: Modalità offline",
-    "unknownRuleNamesNote": "Nome/i nelle regole di esclusione non trovato/i: {names}"
+    "unknownRuleNamesNote": "Nome/i nelle regole di esclusione non trovato/i: {names}",
+    "shareApp": "Condividi questa app"
   },
   "ru": {
     "name": "Русский",
@@ -1077,7 +1087,8 @@ const messages = {
     "sampleSingle": "Алексей\nМария\nДмитрий\nАнна\nИван\nЕлена",
     "sampleListA": "Алексей\nМария\nДмитрий\nАнна",
     "sampleListB": "Тема 1: Архитектура\nТема 2: Безопасность\nТема 3: Интерфейс\nТема 4: Офлайн-режим",
-    "unknownRuleNamesNote": "Имя из правил исключения не найдено в списке: {names}"
+    "unknownRuleNamesNote": "Имя из правил исключения не найдено в списке: {names}",
+    "shareApp": "Поделиться приложением"
   },
   "tr": {
     "name": "Türkçe",
@@ -1175,7 +1186,8 @@ const messages = {
     "sampleSingle": "Emre\nZeynep\nKerem\nElif\nMert\nDefne",
     "sampleListA": "Emre\nZeynep\nKerem\nElif",
     "sampleListB": "Konu 1: Mimari\nKonu 2: Güvenlik\nKonu 3: Arayüz\nKonu 4: Çevrimdışı Mod",
-    "unknownRuleNamesNote": "Hariç tutma kuralındaki isim listede bulunamadı: {names}"
+    "unknownRuleNamesNote": "Hariç tutma kuralındaki isim listede bulunamadı: {names}",
+    "shareApp": "Bu uygulamayı paylaş"
   },
   "ar": {
     "name": "العربية",
@@ -1273,7 +1285,8 @@ const messages = {
     "sampleSingle": "أحمد\nسارة\nعمر\nليلى\nيوسف\nنور",
     "sampleListA": "أحمد\nسارة\nعمر\nليلى",
     "sampleListB": "الموضوع 1: البنية\nالموضوع 2: الأمان\nالموضوع 3: الواجهة\nالموضوع 4: العمل دون اتصال",
-    "unknownRuleNamesNote": "أسماء في قواعد الاستبعاد غير موجودة بالقائمة: {names}"
+    "unknownRuleNamesNote": "أسماء في قواعد الاستبعاد غير موجودة بالقائمة: {names}",
+    "shareApp": "شارك هذا التطبيق"
   },
   "hi": {
     "name": "हिन्दी",
@@ -1371,7 +1384,8 @@ const messages = {
     "sampleSingle": "आरव\nअनन्या\nविहान\nदिया\nआदित्य\nकाव्या",
     "sampleListA": "आरव\nअनन्या\nविहान\nदिया",
     "sampleListB": "विषय 1: आर्किटेक्चर\nविषय 2: सुरक्षा\nविषय 3: यूएक्स सुधार\nविषय 4: ऑफ़लाइन सिंक",
-    "unknownRuleNamesNote": "अलग रखने के नियम में यह नाम सूची में नहीं मिला: {names}"
+    "unknownRuleNamesNote": "अलग रखने के नियम में यह नाम सूची में नहीं मिला: {names}",
+    "shareApp": "यह ऐप शेयर करें"
   },
   "bn": {
     "name": "বাংলা",
@@ -1469,7 +1483,8 @@ const messages = {
     "sampleSingle": "তানভীর\nনুসরাত\nরাফি\nসাদিয়া\nফারহান\nমিথিলা",
     "sampleListA": "তানভীর\nনুসরাত\nরাফি\nসাদিয়া",
     "sampleListB": "বিষয় ১: আর্কিটেকচার\nবিষয় ২: নিরাপত্তা\nবিষয় ৩: ইউআই ডিজাইন\nবিষয় ৪: অফলাইন সিঙ্ক",
-    "unknownRuleNamesNote": "বাদ দেওয়ার নিয়মে থাকা নাম তালিকায় পাওয়া যায়নি: {names}"
+    "unknownRuleNamesNote": "বাদ দেওয়ার নিয়মে থাকা নাম তালিকায় পাওয়া যায়নি: {names}",
+    "shareApp": "এই অ্যাপটি শেয়ার করুন"
   },
   "id": {
     "name": "Bahasa Indonesia",
@@ -1567,7 +1582,8 @@ const messages = {
     "sampleSingle": "Budi\nSari\nRizky\nPutri\nAndi\nNadia",
     "sampleListA": "Budi\nSari\nRizky\nPutri",
     "sampleListB": "Topik 1: Arsitektur\nTopik 2: Keamanan\nTopik 3: Antarmuka\nTopik 4: Sinkron Luring",
-    "unknownRuleNamesNote": "Nama di aturan pengecualian tidak ada di daftar: {names}"
+    "unknownRuleNamesNote": "Nama di aturan pengecualian tidak ada di daftar: {names}",
+    "shareApp": "Bagikan aplikasi ini"
   },
   "vi": {
     "name": "Tiếng Việt",
@@ -1665,7 +1681,8 @@ const messages = {
     "sampleSingle": "Minh\nLan\nHoàng\nHương\nTuấn\nLinh",
     "sampleListA": "Minh\nLan\nHoàng\nHương",
     "sampleListB": "Chủ đề 1: Kiến trúc\nChủ đề 2: Bảo mật\nChủ đề 3: Giao diện\nChủ đề 4: Ngoại tuyến",
-    "unknownRuleNamesNote": "Tên trong quy tắc tránh ghép không có trong danh sách: {names}"
+    "unknownRuleNamesNote": "Tên trong quy tắc tránh ghép không có trong danh sách: {names}",
+    "shareApp": "Chia sẻ ứng dụng này"
   },
   "th": {
     "name": "ไทย",
@@ -1763,7 +1780,8 @@ const messages = {
     "sampleSingle": "นนท์\nมายด์\nภูมิ\nแพรว\nต้น\nฟ้า",
     "sampleListA": "นนท์\nมายด์\nภูมิ\nแพรว",
     "sampleListB": "หัวข้อ 1: สถาปัตยกรรม\nหัวข้อ 2: ความปลอดภัย\nหัวข้อ 3: ส่วนติดต่อผู้ใช้\nหัวข้อ 4: โหมดออฟไลน์",
-    "unknownRuleNamesNote": "ไม่พบชื่อในเงื่อนไขห้ามจับคู่ในรายชื่อ: {names}"
+    "unknownRuleNamesNote": "ไม่พบชื่อในเงื่อนไขห้ามจับคู่ในรายชื่อ: {names}",
+    "shareApp": "แชร์แอปนี้"
   }
 };
 
